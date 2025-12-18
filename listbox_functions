@@ -1,0 +1,55 @@
+from tkinter import *
+from tkinter import messagebox
+
+def onselection(event):
+    #getting index of all selected items
+    indicies = lessonbox.curselection()
+    selecteditems = []
+    for index in indicies:
+        value = lessonbox.get(index)
+        selecteditems.append(value)
+    print(selecteditems)
+
+def addvalue():
+    newvalue = addvalueentry.get()
+    if newvalue:
+        lessonbox.insert(END,newvalue)
+        addvalueentry.delete(0,END)
+    else:
+        messagebox.showwarning("Warning","No information entered")
+
+def deletevalue():
+    indicies = lessonbox.curselection()
+    for index in indicies:
+        lessonbox.delete(index)
+
+def getvalues():
+    items = lessonbox.get(0,END)
+    for item in items:
+        print(item)
+
+lessons = ["Maths","English","Science","History","Geography","Languages"]
+window = Tk()
+window.geometry("500x500")
+
+lessonbox = Listbox(window,selectmode="multiple")
+for lesson in lessons:
+    lessonbox.insert(END,lesson)
+lessonbox.pack()
+
+#adding a clicking event to your listbox
+lessonbox.bind("<<ListboxSelect>>",onselection)
+
+addvalueentry = Entry(window)
+addvalueentry.pack()
+
+addvaluebutton = Button(window,text="Add value",command=addvalue)
+addvaluebutton.pack()
+
+deletevaluebutton = Button(window,text="Delete selected values",command=deletevalue)
+deletevaluebutton.pack()
+
+getallvaluesbutton = Button(window,text="Get all values",command=getvalues)
+getallvaluesbutton.pack()
+
+window.mainloop()
